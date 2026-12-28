@@ -1,0 +1,25 @@
+[general]
+name = "w4a8-linear"
+license = "Apache-2.0"
+backends = [
+  "metal",
+]
+version = 1
+edition = 6
+
+[general.hub]
+repo-id = "OnePunchMonk101010/w4a8-linear"
+
+[torch]
+src = [
+  "torch-ext/torch_binding.cpp",
+  "torch-ext/torch_binding.h",
+]
+
+[kernel.w4a8_linear_metal]
+language = "cpp-metal"
+depends = ["torch"]
+src = [
+  "w4a8_linear_metal/w4a8_linear.mm",
+  "w4a8_linear_metal/w4a8_linear.metal",
+]
